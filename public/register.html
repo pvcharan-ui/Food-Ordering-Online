@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>📝 Register</h2>
+
+    <input type="text" id="username" placeholder="Username" autofocus>
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="register()" class="btn-primary">Register</button>
+
+    <p style="text-align: center; margin-top: 20px;">
+        Already have an account? <a href="login.html">Login here</a>
+    </p>
+</div>
+
+<script>
+function register() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    
+    if (!username || !password) {
+        alert("⚠️ Please fill in all fields");
+        return;
+    }
+
+    fetch("/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, password })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("✅ Registered successfully! Please login.");
+            window.location.href = "login.html";
+        } else {
+            alert("❌ " + (data.message || "Registration failed"));
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("❌ Registration failed");
+    });
+}
+
+// Allow Enter key to register
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById("password").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            register();
+        }
+    });
+});
+</script>
+
+</body>
+</html>

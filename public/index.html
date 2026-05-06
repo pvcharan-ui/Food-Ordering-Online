@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Order App - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<script>
+// Force login
+if (!localStorage.getItem("token")) {
+    window.location.href = "login.html";
+}
+</script>
+
+<div class="navbar">
+    <h2>🍔 Food Order App</h2>
+    <div>
+        <span id="user"></span>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<h1>🍽️ Food Menu</h1>
+
+<div class="menu">
+
+    <div class="card">
+        <h3>🍕 Pizza Margherita</h3>
+        <div class="card-price">₹250</div>
+        <p>Classic cheese pizza with fresh mozzarella</p>
+        <button onclick="addToCart('Pizza Margherita', 250)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <h3>🍔 Grilled Burger</h3>
+        <div class="card-price">₹180</div>
+        <p>Juicy grilled burger with fresh lettuce</p>
+        <button onclick="addToCart('Grilled Burger', 180)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <h3>🍝 Pasta Alfredo</h3>
+        <div class="card-price">₹220</div>
+        <p>Creamy pasta with parmesan cheese</p>
+        <button onclick="addToCart('Pasta Alfredo', 220)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <h3>🌮 Chicken Tacos</h3>
+        <div class="card-price">₹150</div>
+        <p>Crispy tacos with grilled chicken</p>
+        <button onclick="addToCart('Chicken Tacos', 150)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <h3>🥗 Caesar Salad</h3>
+        <div class="card-price">₹120</div>
+        <p>Fresh salad with crispy croutons</p>
+        <button onclick="addToCart('Caesar Salad', 120)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <h3>🍰 Chocolate Cake</h3>
+        <div class="card-price">₹150</div>
+        <p>Delicious chocolate cake slice</p>
+        <button onclick="addToCart('Chocolate Cake', 150)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <h3>🍜 Ramen Noodles</h3>
+        <div class="card-price">₹190</div>
+        <p>Authentic Japanese ramen</p>
+        <button onclick="addToCart('Ramen Noodles', 190)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <h3>🍱 Chicken Biryani</h3>
+        <div class="card-price">₹280</div>
+        <p>Aromatic basmati rice with spiced chicken</p>
+        <button onclick="addToCart('Chicken Biryani', 280)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <h3>🌭 Hot Dog</h3>
+        <div class="card-price">₹100</div>
+        <p>Classic hot dog with mustard and onions</p>
+        <button onclick="addToCart('Hot Dog', 100)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <h3>🍕 Pepperoni Pizza</h3>
+        <div class="card-price">₹280</div>
+        <p>Pizza loaded with pepperoni slices</p>
+        <button onclick="addToCart('Pepperoni Pizza', 280)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <h3>🥘 Tikka Masala</h3>
+        <div class="card-price">₹240</div>
+        <p>Spiced Indian curry with chicken</p>
+        <button onclick="addToCart('Tikka Masala', 240)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <h3>🍟 Poutine</h3>
+        <div class="card-price">₹130</div>
+        <p>Fries with gravy and cheese curds</p>
+        <button onclick="addToCart('Poutine', 130)">Add to Cart</button>
+    </div>
+
+</div>
+
+<a href="cart.html" class="cart-btn">🛒 Go to Cart</a>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+document.getElementById("user").innerText =
+    "👤 " + localStorage.getItem("username");
+
+// Add item
+function addToCart(name, price) {
+    cart.push({ item: name, price: price });
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("✅ " + name + " added to cart!");
+}
+
+// Logout
+function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

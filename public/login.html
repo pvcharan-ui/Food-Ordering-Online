@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>🔐 Login</h2>
+
+    <input type="text" id="username" placeholder="Username" autofocus>
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()" class="btn-primary">Login</button>
+
+    <p style="text-align: center; margin-top: 20px;">
+        New user? <a href="register.html">Register here</a>
+    </p>
+</div>
+
+<script>
+function login() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if (!username || !password) {
+        alert("⚠️ Please fill in all fields");
+        return;
+    }
+
+    fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            localStorage.setItem("username", username);
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("role", data.role);
+            
+            // Redirect based on role
+            if (data.role === 'admin') {
+                window.location.href = "admin.html";
+            } else {
+                window.location.href = "index.html";
+            }
+        } else {
+            alert("❌ " + (data.message || "Login failed"));
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("❌ Login failed");
+    });
+}
+
+// Allow Enter key to login
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById("password").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            login();
+        }
+    });
+});
+</script>
+
+</body>
+</html>
